@@ -2,6 +2,16 @@
   "coordinates": "SIMBAD ICRS J2000, degrees",
   "catalog": "https://simbad.cds.unistra.fr/simbad/",
   "targets": [
+    {"group":"standard","name":"73 Cet","id":"* ksi02 Cet","ra":37.03982083,"dec":8.46006028,"V":4.3,"refs":[]},
+    {"group":"standard","name":"2 Ori","id":"* pi02 Ori","ra":72.6530125,"dec":8.90018056,"V":4.35,"refs":[]},
+    {"group":"standard","name":"eta Hya","id":"* eta Hya","ra":130.80615,"dec":3.39866194,"V":4.3,"refs":[]},
+    {"group":"standard","name":"tet Crt","id":"* tet Crt","ra":174.17045417,"dec":-9.80222278,"V":4.673,"refs":[]},
+    {"group":"standard","name":"tet Vir","id":"* tet Vir","ra":197.48745417,"dec":-5.53900417,"V":4.397,"refs":[]},
+    {"group":"standard","name":"108 Vir","id":"* 108 Vir","ra":221.37585,"dec":0.71727222,"V":5.665,"refs":[]},
+    {"group":"standard","name":"58 Aql","id":"* 58 Aql","ra":298.68664583,"dec":0.273625,"V":5.631,"refs":[]},
+    {"group":"standard","name":"eps Aqr","id":"* eps Aqr","ra":311.91895833,"dec":-9.49577694,"V":3.77,"refs":[]},
+    {"group":"standard","name":"Homam","id":"* zet Peg","ra":340.36550417,"dec":10.83136333,"V":3.41,"refs":[]},
+    {"group":"standard","name":"29 Psc","id":"* 29 Psc","ra":0.45603333,"dec":-3.02750333,"V":5.1,"refs":[]},
     {
       "group": "bright",
       "name": "gam01 And",

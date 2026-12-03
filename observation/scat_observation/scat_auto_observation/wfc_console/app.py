@@ -13,7 +13,7 @@ from collections import deque
 from pathlib import Path
 
 from astropy.io import fits
-from astropy.coordinates import TETE
+from astropy.coordinates import EarthLocation, SkyCoord, TETE, get_body
 from astropy.time import Time
 from astropy.utils import iers
 from nicegui import app, ui
@@ -37,6 +37,8 @@ WFC_CAMERA_INDEX = 0
 WFC_EXPOSURE_SEC = 0.5
 WFC_GAIN = 450
 WFC_SOLVER = 'Windows (ansvr)'
+# SCAT, 中央大学後楽園キャンパス屋上（北緯35°42′30″、東経139°44′54″）。
+OBSERVATORY = EarthLocation.from_geodetic('139d44m54s', '35d42m30s')
 
 SAMPLES = ROOT / 'pictures' / '03_wide_field_images'
 wfc = WfcStream(SAMPLES)
@@ -245,9 +247,14 @@ def home():
             with setup:
                 ui.label('導入する天体').classes('text-lg font-bold')
                 catalog = json.loads(Path(__file__).with_name('targets.json').read_text('utf8'))['targets']
+                catalog.extend(
+                    dict(group='planet', name=name, id=body)
+                    for name, body in [('水星', 'mercury'), ('金星', 'venus'), ('火星', 'mars'),
+                                       ('木星', 'jupiter'), ('土星', 'saturn'), ('天王星', 'uranus'), ('海王星', 'neptune')]
+                )
                 input_mode = ui.toggle(['候補から選択','手入力'], value='候補から選択')
                 with ui.column().classes('w-full gap-2').bind_visibility_from(input_mode,'value',backward=lambda v:v=='候補から選択'):
-                    group = ui.select({'bright':'明るい星（V ≤ 3）','flare':'フレア星','other':'その他リスト'}, value='flare', label='候補リスト').props('dense').classes('w-full')
+                    group = ui.select({'bright':'明るい星（V ≤ 3）','flare':'フレア星','standard':'標準星','planet':'惑星','other':'その他リスト'}, value='flare', label='候補リスト').props('dense').classes('w-full')
                     pick = ui.select([], label='天体名', with_input=True).props('dense').classes('w-full')
                 with ui.element('div').classes('point-fields'):
                     ra = ui.number('赤経［度］', min=0, max=360)
@@ -261,6 +268,19 @@ def home():
                     target_note.set_text('赤経・赤緯を度で入力してください。')
                 elif pick.value is not None:
                     star = catalog[pick.value]
+                    if star['group'] == 'planet':
+                        now = datetime.now(JST)
+                        instant = Time(now)
+                        instant.delta_ut1_utc = 0.0
+                        with iers.conf.set_temp('auto_download', False):
+                            body = get_body(star['id'], instant, OBSERVATORY, ephemeris='builtin')
+                            # Convert the observer's direction, without its finite distance,
+                            # to the fixed axes used by the MoT absolute coordinate command.
+                            direction = SkyCoord(ra=body.ra, dec=body.dec,
+                                                 frame=body.frame.replicate_without_data()).icrs
+                        ra.value, dec.value = direction.ra.deg, direction.dec.deg
+                        target_note.set_text(f"{star['name']}　中央大・後楽園での概算座標　{now:%H:%M:%S} JST")
+                        return
                     ra.value, dec.value = star['ra'], star['dec']
                     now = datetime.now(JST)
                     instant = Time(now)
@@ -268,13 +288,15 @@ def home():
                     instant.delta_ut1_utc = 0.0
                     with iers.conf.set_temp('auto_download', False):
                         apparent = coordinate(star['ra'], star['dec']).transform_to(TETE(obstime=instant))
-                        lst = instant.sidereal_time('apparent', longitude='139.7d')
+                        lst = instant.sidereal_time('apparent', longitude=OBSERVATORY.lon)
                     hours = (apparent.ra.hour - lst.hour) % 24
                     transit = now + timedelta(hours=hours / 1.00273790935)
-                    height = 90 - abs(35.7 - apparent.dec.deg)
-                    target_note.set_text(f"{star['name']}　{star['id']}　ICRS J2000　東京の次回南中 {transit:%m/%d %H:%M} JST・高度 約{height:.1f}°")
+                    height = 90 - abs(OBSERVATORY.lat.deg - apparent.dec.deg)
+                    target_note.set_text(f"{star['name']}　{star['id']}　ICRS J2000　中央大・後楽園の次回南中 {transit:%m/%d %H:%M} JST・高度 約{height:.1f}°")
             def fill_targets():
-                options = {i:f"{r['name']}　V {r['V']}" for i,r in sorted(enumerate(catalog),key=lambda item:item[1]['name']) if r['group']==group.value and r['dec'] > -54.3}
+                options = {i: (r['name'] if r['group'] == 'planet' else f"{r['name']}　V {r['V']}")
+                           for i, r in sorted(enumerate(catalog), key=lambda item: item[1]['name'])
+                           if r['group'] == group.value and (r['group'] == 'planet' or r['dec'] > -54.3)}
                 initial = next((i for i in options if catalog[i]['name'] in ('Capella','UX Ari','WR 140')),next(iter(options)))
                 pick.set_options(options, value=initial)
                 select_target()
@@ -378,6 +400,8 @@ def home():
                     if x.value is None or y.value is None:
                         settings.open()
                         raise ValueError('鏡筒中心の校正値 X/Y を入力してください')
+                    if input_mode.value != '手入力' and pick.value is not None and catalog[pick.value]['group'] == 'planet':
+                        select_target()
                     if ra.value is None or dec.value is None:
                         raise ValueError('目標の赤経・赤緯を両方入力してください')
                     args = (float(ra.value), float(dec.value), float(x.value), float(y.value),
