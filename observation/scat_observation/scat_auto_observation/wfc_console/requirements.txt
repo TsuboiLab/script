@@ -1,0 +1,4 @@
+nicegui==3.19.0
+zwoasi==0.2.0
+Pillow>=10
+sep==1.4.1

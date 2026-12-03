@@ -1,0 +1,1649 @@
+{
+  "coordinates": "SIMBAD ICRS J2000, degrees",
+  "catalog": "https://simbad.cds.unistra.fr/simbad/",
+  "targets": [
+    {
+      "group": "bright",
+      "name": "gam01 And",
+      "id": "* gam01 And",
+      "ra": 30.97480120653972,
+      "dec": 42.32972842352701,
+      "V": 2.1,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Algol",
+      "id": "* bet Per",
+      "ra": 47.04221855625,
+      "dec": 40.95564667027778,
+      "V": 2.12,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Cyg",
+      "id": "* gam Cyg",
+      "ra": 305.55709098208337,
+      "dec": 40.25667915638889,
+      "V": 2.23,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Deneb",
+      "id": "* alf Cyg",
+      "ra": 310.35797975307673,
+      "dec": 45.280338806527574,
+      "V": 1.25,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Cas",
+      "id": "* alf Cas",
+      "ra": 10.126846007691249,
+      "dec": 56.537329217042775,
+      "V": 2.23,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Cas",
+      "id": "* bet Cas",
+      "ra": 2.2945215777878776,
+      "dec": 59.14978109800713,
+      "V": 2.27,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Cas",
+      "id": "* gam Cas",
+      "ra": 14.17721289375,
+      "dec": 60.71674002472222,
+      "V": 2.39,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Cas",
+      "id": "* del Cas",
+      "ra": 21.453964462083334,
+      "dec": 60.23528402972222,
+      "V": 2.68,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Per",
+      "id": "* gam Per",
+      "ra": 46.19925046367875,
+      "dec": 53.50646183498722,
+      "V": 2.93,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Per",
+      "id": "* alf Per",
+      "ra": 51.08070871833333,
+      "dec": 49.86117929305556,
+      "V": 1.79,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Cyg",
+      "id": "* del Cyg",
+      "ra": 296.24365384430797,
+      "dec": 45.13081463141527,
+      "V": 2.87,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Cep",
+      "id": "* alf Cep",
+      "ra": 319.6448846972256,
+      "dec": 62.5855744637194,
+      "V": 2.46,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Capella",
+      "id": "* alf Aur",
+      "ra": 79.17232794433404,
+      "dec": 45.99799146983673,
+      "V": 0.08,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Polaris",
+      "id": "* alf UMi",
+      "ra": 37.954560670189856,
+      "dec": 89.26410896994187,
+      "V": 2.02,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Dra",
+      "id": "* gam Dra",
+      "ra": 269.1515411786243,
+      "dec": 51.48889561763423,
+      "V": 2.23,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Dra",
+      "id": "* bet Dra",
+      "ra": 262.60817373291667,
+      "dec": 52.30138870861111,
+      "V": 2.81,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta Dra",
+      "id": "* eta Dra",
+      "ra": 245.99785970199997,
+      "dec": 61.51420976085001,
+      "V": 2.74,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet UMi",
+      "id": "* bet UMi",
+      "ra": 222.67635749796767,
+      "dec": 74.15550393675127,
+      "V": 2.08,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf UMa A",
+      "id": "* alf UMa A",
+      "ra": 165.93195263333334,
+      "dec": 61.75103334166666,
+      "V": 1.87,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf UMa",
+      "id": "* alf UMa",
+      "ra": 165.9319646738126,
+      "dec": 61.751034687818226,
+      "V": 1.79,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet01 UMa",
+      "id": "* zet01 UMa",
+      "ra": 200.98142616882203,
+      "dec": 54.925359883302775,
+      "V": 2.22,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps UMa",
+      "id": "* eps UMa",
+      "ra": 193.5072899675,
+      "dec": 55.95982295694445,
+      "V": 1.77,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet UMa",
+      "id": "* bet UMa",
+      "ra": 165.46033229797294,
+      "dec": 56.382433649496384,
+      "V": 2.37,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam UMa",
+      "id": "* gam UMa",
+      "ra": 178.45769715249997,
+      "dec": 53.69475972916666,
+      "V": 2.44,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta UMa",
+      "id": "* eta UMa",
+      "ra": 206.88515734206297,
+      "dec": 49.31326672942533,
+      "V": 1.86,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Cet",
+      "id": "* alf Cet",
+      "ra": 45.56988780332224,
+      "dec": 4.089738771805157,
+      "V": 2.53,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Per",
+      "id": "* zet Per",
+      "ra": 58.53301031291666,
+      "dec": 31.88363368388889,
+      "V": 2.85,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta Tau",
+      "id": "* eta Tau",
+      "ra": 56.871152303749994,
+      "dec": 24.105135651944444,
+      "V": 2.87,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Per",
+      "id": "* eps Per",
+      "ra": 59.463497424225004,
+      "dec": 40.01019978155972,
+      "V": 2.89,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Eri",
+      "id": "* gam Eri",
+      "ra": 59.50735758877376,
+      "dec": -13.508514805984444,
+      "V": 2.94,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Aldebaran",
+      "id": "* alf Tau",
+      "ra": 68.9801627900154,
+      "dec": 16.5093023507718,
+      "V": 0.86,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Aur",
+      "id": "* eps Aur",
+      "ra": 75.49222653615,
+      "dec": 43.82331030981,
+      "V": 2.99,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "iot Aur",
+      "id": "* iot Aur",
+      "ra": 74.24841676022209,
+      "dec": 33.166093772077225,
+      "V": 2.69,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Eri",
+      "id": "* bet Eri",
+      "ra": 76.96239535462041,
+      "dec": -5.086496983969999,
+      "V": 2.79,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Rigel",
+      "id": "* bet Ori",
+      "ra": 78.63446706693006,
+      "dec": -8.201638364722209,
+      "V": 0.13,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Ori",
+      "id": "* gam Ori",
+      "ra": 81.28276355652378,
+      "dec": 6.3497032644440665,
+      "V": 1.64,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Tau",
+      "id": "* bet Tau",
+      "ra": 81.57297133176498,
+      "dec": 28.607451724998228,
+      "V": 1.65,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Ori",
+      "id": "* eps Ori",
+      "ra": 84.05338894077023,
+      "dec": -1.2019191358333312,
+      "V": 1.69,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Ori",
+      "id": "* del Ori",
+      "ra": 83.00166705557675,
+      "dec": -0.29909510708333326,
+      "V": 2.41,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "iot Ori",
+      "id": "* iot Ori",
+      "ra": 83.85827580502625,
+      "dec": -5.909888523506666,
+      "V": 2.77,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Lep",
+      "id": "* alf Lep",
+      "ra": 83.18256716166667,
+      "dec": -17.82228927222222,
+      "V": 2.57,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Lep",
+      "id": "* bet Lep",
+      "ra": 82.06134536679916,
+      "dec": -20.759443885748333,
+      "V": 2.84,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Ori",
+      "id": "* zet Ori",
+      "ra": 85.18969442793068,
+      "dec": -1.9425735859722049,
+      "V": 1.77,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Ori A",
+      "id": "* zet Ori A",
+      "ra": 85.18969642916667,
+      "dec": -1.9425723222222224,
+      "V": 1.9,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "kap Ori",
+      "id": "* kap Ori",
+      "ra": 86.93912016833333,
+      "dec": -9.66960491861111,
+      "V": 2.06,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Col",
+      "id": "* alf Col",
+      "ra": 84.91225429958334,
+      "dec": -34.07410971972223,
+      "V": 2.65,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Aur",
+      "id": "* bet Aur",
+      "ra": 89.88217886833333,
+      "dec": 44.94743257194444,
+      "V": 1.9,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "tet Aur",
+      "id": "* tet Aur",
+      "ra": 89.93029217610834,
+      "dec": 37.21258462923103,
+      "V": 2.62,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Betelgeuse",
+      "id": "* alf Ori",
+      "ra": 88.79293899077537,
+      "dec": 7.407063995272694,
+      "V": 0.42,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet CMa",
+      "id": "* zet CMa",
+      "ra": 95.07830016583333,
+      "dec": -30.063366733888888,
+      "V": 2.99,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "mu. Gem",
+      "id": "* mu. Gem",
+      "ra": 95.74011192619564,
+      "dec": 22.513582745904277,
+      "V": 2.87,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet CMa",
+      "id": "* bet CMa",
+      "ra": 95.67493896958332,
+      "dec": -17.955918708888888,
+      "V": 1.97,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Gem",
+      "id": "* eps Gem",
+      "ra": 100.98302979662667,
+      "dec": 25.131127192367778,
+      "V": 2.98,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Gem",
+      "id": "* gam Gem",
+      "ra": 99.42796042942895,
+      "dec": 16.399280426663772,
+      "V": 1.92,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps CMa",
+      "id": "* eps CMa",
+      "ra": 104.65645315148348,
+      "dec": -28.972086157360806,
+      "V": 1.5,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del CMa",
+      "id": "* del CMa",
+      "ra": 107.09785021416667,
+      "dec": -26.39319957888889,
+      "V": 1.84,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "pi. Pup",
+      "id": "* pi. Pup",
+      "ra": 109.28565865855,
+      "dec": -37.09747346353528,
+      "V": 2.7,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet CMi",
+      "id": "* bet CMi",
+      "ra": 111.78767390541668,
+      "dec": 8.2893157625,
+      "V": 2.89,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta CMa",
+      "id": "* eta CMa",
+      "ra": 111.02375950100142,
+      "dec": -29.303105508471724,
+      "V": 2.45,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Castor",
+      "id": "* alf Gem",
+      "ra": 113.64947163976585,
+      "dec": 31.88828221646326,
+      "V": 1.58,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Gem A",
+      "id": "* alf Gem A",
+      "ra": 113.64942845,
+      "dec": 31.88827619166667,
+      "V": 1.9,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Gem B",
+      "id": "* alf Gem B",
+      "ra": 113.65041855,
+      "dec": 31.888491991666665,
+      "V": 3.0,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Procyon",
+      "id": "* alf CMi",
+      "ra": 114.82549790798149,
+      "dec": 5.224987557059477,
+      "V": 0.37,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Pollux",
+      "id": "* bet Gem",
+      "ra": 116.32895777437875,
+      "dec": 28.02619889009357,
+      "V": 1.14,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Pup",
+      "id": "* zet Pup",
+      "ra": 120.89603140977576,
+      "dec": -40.003147798268934,
+      "V": 2.25,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "rho Pup",
+      "id": "* rho Pup",
+      "ra": 121.88603676458334,
+      "dec": -24.304324429444446,
+      "V": 2.81,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Phe",
+      "id": "* alf Phe",
+      "ra": 6.5710475153919266,
+      "dec": -42.305987194396046,
+      "V": 2.38,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf PsA",
+      "id": "* alf PsA",
+      "ra": 344.4126927211701,
+      "dec": -29.622237033389442,
+      "V": 1.16,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Cap",
+      "id": "* del Cap",
+      "ra": 326.76018433125,
+      "dec": -16.12728708527778,
+      "V": 2.83,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Cet",
+      "id": "* bet Cet",
+      "ra": 10.897378736003901,
+      "dec": -17.98660631592891,
+      "V": 2.01,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Aqr",
+      "id": "* bet Aqr",
+      "ra": 322.88971698347876,
+      "dec": -5.5711748280636115,
+      "V": 2.89,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Aqr",
+      "id": "* alf Aqr",
+      "ra": 331.4459814409479,
+      "dec": -0.3198509554241667,
+      "V": 2.94,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Peg",
+      "id": "* eps Peg",
+      "ra": 326.04648391416663,
+      "dec": 9.875008653333333,
+      "V": 2.39,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Peg",
+      "id": "* alf Peg",
+      "ra": 346.19022269142596,
+      "dec": 15.205267147927536,
+      "V": 2.48,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Peg",
+      "id": "* gam Peg",
+      "ra": 3.3089681209050004,
+      "dec": 15.18359842959389,
+      "V": 2.84,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Ari",
+      "id": "* bet Ari",
+      "ra": 28.66004578884514,
+      "dec": 20.808031471916408,
+      "V": 2.65,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Ari",
+      "id": "* alf Ari",
+      "ra": 31.79335709957655,
+      "dec": 23.46241755020095,
+      "V": 2.01,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Peg",
+      "id": "* bet Peg",
+      "ra": 345.9435727452067,
+      "dec": 28.082787124606668,
+      "V": 2.42,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf And",
+      "id": "* alf And",
+      "ra": 2.0969161856756404,
+      "dec": 29.090431118059698,
+      "V": 2.06,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta Peg",
+      "id": "* eta Peg",
+      "ra": 340.75053685395,
+      "dec": 30.221214713719995,
+      "V": 2.95,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet And",
+      "id": "* bet And",
+      "ra": 17.43301617293042,
+      "dec": 35.62055765052624,
+      "V": 2.05,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Tri",
+      "id": "* bet Tri",
+      "ra": 32.38594634196055,
+      "dec": 34.98729706469149,
+      "V": 3.0,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Hya",
+      "id": "* alf Hya",
+      "ra": 141.89684459585948,
+      "dec": -8.658599531745583,
+      "V": 1.97,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Leo",
+      "id": "* eps Leo",
+      "ra": 146.46280673687792,
+      "dec": 23.77425377711222,
+      "V": 2.98,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Regulus",
+      "id": "* alf Leo",
+      "ra": 152.09296243828146,
+      "dec": 11.967208776100023,
+      "V": 1.4,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam01 Leo",
+      "id": "* gam01 Leo",
+      "ra": 154.9931435916667,
+      "dec": 19.841488666666663,
+      "V": 2.23,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Leo",
+      "id": "* del Leo",
+      "ra": 168.52708926588556,
+      "dec": 20.523718139047475,
+      "V": 2.53,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Leo",
+      "id": "* bet Leo",
+      "ra": 177.26490975591017,
+      "dec": 14.572058064829658,
+      "V": 2.13,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Crv",
+      "id": "* eps Crv",
+      "ra": 182.53116909374998,
+      "dec": -22.6197672175,
+      "V": 2.98,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Crv",
+      "id": "* gam Crv",
+      "ra": 183.9515450373768,
+      "dec": -17.541930457603193,
+      "V": 2.58,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Crv",
+      "id": "* del Crv",
+      "ra": 187.46606318416664,
+      "dec": -16.515431261666667,
+      "V": 2.94,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Vir",
+      "id": "* gam Vir",
+      "ra": 190.41511762006294,
+      "dec": -1.4494039524575002,
+      "V": 2.74,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Crv",
+      "id": "* bet Crv",
+      "ra": 188.59681217680622,
+      "dec": -23.39676021620222,
+      "V": 2.64,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf02 CVn",
+      "id": "* alf02 CVn",
+      "ra": 194.00693995375286,
+      "dec": 38.31837643625333,
+      "V": 2.88,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Vir",
+      "id": "* eps Vir",
+      "ra": 195.5441542302233,
+      "dec": 10.959148721740554,
+      "V": 2.79,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Vir",
+      "id": "* alf Vir",
+      "ra": 201.2982473615632,
+      "dec": -11.161319485111932,
+      "V": 0.97,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Hya",
+      "id": "* gam Hya",
+      "ra": 199.73040703832623,
+      "dec": -23.171514006915,
+      "V": 3.0,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "iot Cen",
+      "id": "* iot Cen",
+      "ra": 200.14922006503957,
+      "dec": -36.712304581225,
+      "V": 2.73,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta Boo",
+      "id": "* eta Boo",
+      "ra": 208.67116216800866,
+      "dec": 18.397720717229475,
+      "V": 2.68,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "tet Cen",
+      "id": "* tet Cen",
+      "ra": 211.670614682339,
+      "dec": -36.369954742511496,
+      "V": 2.05,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Arcturus",
+      "id": "* alf Boo",
+      "ra": 213.915300294925,
+      "dec": 19.1824091615312,
+      "V": -0.05,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Boo",
+      "id": "* eps Boo",
+      "ra": 221.24673982578958,
+      "dec": 27.074222319675556,
+      "V": 2.45,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf02 Lib",
+      "id": "* alf02 Lib",
+      "ra": 222.7196378915803,
+      "dec": -16.041776519834446,
+      "V": 2.75,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "tet Sco",
+      "id": "* tet Sco",
+      "ra": 264.3297077207907,
+      "dec": -42.99782799333082,
+      "V": 1.85,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "iot01 Sco",
+      "id": "* iot01 Sco",
+      "ra": 266.89616445956506,
+      "dec": -40.12699736232806,
+      "V": 2.992,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "mu.01 Sco",
+      "id": "* mu.01 Sco",
+      "ra": 252.96761814529,
+      "dec": -38.04739946400001,
+      "V": 2.98,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "ups Sco",
+      "id": "* ups Sco",
+      "ra": 262.6909880116666,
+      "dec": -37.295813475277775,
+      "V": 2.65,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "lam Sco",
+      "id": "* lam Sco",
+      "ra": 263.40216718438023,
+      "dec": -37.10382355111976,
+      "V": 1.63,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "kap Sco",
+      "id": "* kap Sco",
+      "ra": 265.62198000035505,
+      "dec": -39.02998307638737,
+      "V": 2.386,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Sco",
+      "id": "* eps Sco",
+      "ra": 252.54087838625,
+      "dec": -34.29323159305555,
+      "V": 2.29,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Sgr",
+      "id": "* eps Sgr",
+      "ra": 276.0429933505963,
+      "dec": -34.38461648586744,
+      "V": 1.81,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "pi. Sco",
+      "id": "* pi. Sco",
+      "ra": 239.71297182416666,
+      "dec": -26.114107945,
+      "V": 2.91,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Sco",
+      "id": "* alf Sco",
+      "ra": 247.3519154198264,
+      "dec": -26.432002611950832,
+      "V": 0.91,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "tau Sco",
+      "id": "* tau Sco",
+      "ra": 248.97063688749995,
+      "dec": -28.2160170875,
+      "V": 2.81,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam02 Sgr",
+      "id": "* gam02 Sgr",
+      "ra": 271.45203374499994,
+      "dec": -30.424089849444446,
+      "V": 2.99,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Sgr",
+      "id": "* del Sgr",
+      "ra": 275.24851205687213,
+      "dec": -29.828102262591386,
+      "V": 2.668,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Sgr",
+      "id": "* zet Sgr",
+      "ra": 285.6530426563352,
+      "dec": -29.88006330096877,
+      "V": 2.59,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Sco",
+      "id": "* del Sco",
+      "ra": 240.08335534565887,
+      "dec": -22.621706426005783,
+      "V": 2.32,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "sig Sco",
+      "id": "* sig Sco",
+      "ra": 245.29714880583333,
+      "dec": -25.592792076666665,
+      "V": 2.89,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "lam Sgr",
+      "id": "* lam Sgr",
+      "ra": 276.99266966041665,
+      "dec": -25.421698496944444,
+      "V": 2.81,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "sig Sgr",
+      "id": "* sig Sgr",
+      "ra": 283.81636040649323,
+      "dec": -26.29672411476388,
+      "V": 2.067,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Sco",
+      "id": "* bet Sco",
+      "ra": 241.35929166666665,
+      "dec": -19.80538888888889,
+      "V": 2.5,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet01 Sco",
+      "id": "* bet01 Sco",
+      "ra": 241.3592999275,
+      "dec": -19.805452782777778,
+      "V": 2.62,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "pi. Sgr",
+      "id": "* pi. Sgr",
+      "ra": 287.440970525,
+      "dec": -21.023613981944443,
+      "V": 2.88,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta Oph",
+      "id": "* eta Oph",
+      "ra": 257.5945287106208,
+      "dec": -15.724906641710527,
+      "V": 2.42,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta Oph A",
+      "id": "* eta Oph A",
+      "ra": 257.5944336,
+      "dec": -15.7251428,
+      "V": 2.463,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Lib",
+      "id": "* bet Lib",
+      "ra": 229.25172424914246,
+      "dec": -9.382914410334685,
+      "V": 2.62,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Oph",
+      "id": "* zet Oph",
+      "ra": 249.2897502448742,
+      "dec": -10.56708603964,
+      "V": 2.56,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Oph",
+      "id": "* del Oph",
+      "ra": 243.58641259114916,
+      "dec": -3.6943257851008338,
+      "V": 2.75,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Oph",
+      "id": "* bet Oph",
+      "ra": 265.86813295741786,
+      "dec": 4.567303668469166,
+      "V": 2.75,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Ser",
+      "id": "* alf Ser",
+      "ra": 236.0669754565879,
+      "dec": 6.425630220244722,
+      "V": 2.63,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Altair",
+      "id": "* alf Aql",
+      "ra": 297.69582729638694,
+      "dec": 8.868321196436963,
+      "V": 0.76,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Oph",
+      "id": "* alf Oph",
+      "ra": 263.73362272030505,
+      "dec": 12.560037391671425,
+      "V": 2.07,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Aql",
+      "id": "* gam Aql",
+      "ra": 296.5649123092774,
+      "dec": 10.6132587226325,
+      "V": 2.72,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Aql",
+      "id": "* zet Aql",
+      "ra": 286.35253339791666,
+      "dec": 13.86347728111111,
+      "V": 2.99,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Her",
+      "id": "* bet Her",
+      "ra": 247.5550013403688,
+      "dec": 21.489610745563056,
+      "V": 2.77,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf CrB",
+      "id": "* alf CrB",
+      "ra": 233.67195203403162,
+      "dec": 26.714685000024716,
+      "V": 2.24,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Her",
+      "id": "* zet Her",
+      "ra": 250.32150433146228,
+      "dec": 31.602718703799262,
+      "V": 2.8,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Vega",
+      "id": "* alf Lyr",
+      "ra": 279.234734787025,
+      "dec": 38.783688956244,
+      "V": 0.03,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Cyg",
+      "id": "* eps Cyg",
+      "ra": 311.55280115351087,
+      "dec": 33.97032834364584,
+      "V": 2.48,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam02 Vel",
+      "id": "* gam02 Vel",
+      "ra": 122.38312555977059,
+      "dec": -47.336586329303486,
+      "V": 1.83,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "tau Pup",
+      "id": "* tau Pup",
+      "ra": 102.48403810537876,
+      "dec": -50.61453869751139,
+      "V": 2.93,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Canopus",
+      "id": "* alf Car",
+      "ra": 95.98795782918306,
+      "dec": -52.69566138386201,
+      "V": -0.74,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "lam Vel",
+      "id": "* lam Vel",
+      "ra": 136.99899113791412,
+      "dec": -43.432590908860746,
+      "V": 2.21,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "mu. Vel",
+      "id": "* mu. Vel",
+      "ra": 161.69239624144333,
+      "dec": -49.420259938983605,
+      "V": 2.69,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "del Cen",
+      "id": "* del Cen",
+      "ra": 182.08957348875,
+      "dec": -50.722427392777774,
+      "V": 2.52,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Cen",
+      "id": "* gam Cen",
+      "ra": 190.37933367081536,
+      "dec": -48.959871515023295,
+      "V": 2.17,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eps Cen",
+      "id": "* eps Cen",
+      "ra": 204.97190723090242,
+      "dec": -53.466391146088995,
+      "V": 2.3,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Gru",
+      "id": "* bet Gru",
+      "ra": 340.66687612556166,
+      "dec": -46.884576444824646,
+      "V": 2.11,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Cen",
+      "id": "* zet Cen",
+      "ra": 208.88494019857197,
+      "dec": -47.28837451101241,
+      "V": 2.55,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Gru",
+      "id": "* alf Gru",
+      "ra": 332.05826969609114,
+      "dec": -46.96097438191952,
+      "V": 1.71,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Lup",
+      "id": "* alf Lup",
+      "ra": 220.4823157775,
+      "dec": -47.38819874611111,
+      "V": 2.286,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "eta Cen",
+      "id": "* eta Cen",
+      "ra": 218.8767673375,
+      "dec": -42.15782521722222,
+      "V": 2.31,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "bet Lup",
+      "id": "* bet Lup",
+      "ra": 224.63302234983436,
+      "dec": -43.13396384896446,
+      "V": 2.68,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "alf Ara",
+      "id": "* alf Ara",
+      "ra": 262.9603813675,
+      "dec": -49.87614501138889,
+      "V": 2.95,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Lup",
+      "id": "* gam Lup",
+      "ra": 233.78520144771352,
+      "dec": -41.16675686900692,
+      "V": 2.765,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "zet Her A",
+      "id": "* zet Her A",
+      "ra": 250.31919789825204,
+      "dec": 31.60458387836,
+      "V": 2.88,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Cen B",
+      "id": "* gam Cen B",
+      "ra": 190.37923070833335,
+      "dec": -48.959576850000005,
+      "V": 2.88,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "Sirius",
+      "id": "* alf CMa",
+      "ra": 101.28715533333335,
+      "dec": -16.71611586111111,
+      "V": -1.46,
+      "refs": []
+    },
+    {
+      "group": "bright",
+      "name": "gam Cen A",
+      "id": "* gam Cen A",
+      "ra": 190.37930732083333,
+      "dec": -48.95991231666667,
+      "V": 2.82,
+      "refs": []
+    },
+    {
+      "group": "flare",
+      "name": "EQ Peg",
+      "id": "BD+19  5116",
+      "ra": 352.96741241175175,
+      "dec": 19.937264025562538,
+      "V": 10.165,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "dMe"
+    },
+    {
+      "group": "flare",
+      "name": "HR 1099",
+      "id": "HD  22468",
+      "ra": 54.19704345503041,
+      "dec": 0.5877621366672222,
+      "V": 5.9,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "Algol",
+      "id": "* bet Per",
+      "ra": 47.04221855625,
+      "dec": 40.95564667027778,
+      "V": 2.12,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "Algol"
+    },
+    {
+      "group": "other",
+      "name": "TWA 7",
+      "id": "V* CE Ant",
+      "ra": 160.62542455365,
+      "dec": -33.67117494589,
+      "V": 10.91,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ]
+    },
+    {
+      "group": "flare",
+      "name": "AR Lac",
+      "id": "V* AR Lac",
+      "ra": 332.1700758707,
+      "dec": 45.7422521842,
+      "V": 6.11,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "AR Psc",
+      "id": "HD   8357",
+      "ra": 20.73648693184,
+      "dec": 7.4192589512,
+      "V": null,
+      "refs": [
+        "https://academic.oup.com/pasj/article/74/2/477/6551147"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "AT Mic",
+      "id": "V* AT Mic",
+      "ra": 310.4631635378104,
+      "dec": -32.43523009206055,
+      "V": 10.343,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "dMe"
+    },
+    {
+      "group": "flare",
+      "name": "GT Mus",
+      "id": "*  12 Mus",
+      "ra": 174.873192067665,
+      "dec": -65.3978054020789,
+      "V": 5.095,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "II Peg",
+      "id": "HD 224085",
+      "ra": 358.7668834931424,
+      "dec": 28.633679285239445,
+      "V": null,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "SZ Psc",
+      "id": "V* SZ Psc",
+      "ra": 348.34907703155,
+      "dec": 2.6754451835899995,
+      "V": 7.44,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "UX Ari",
+      "id": "V* UX Ari",
+      "ra": 51.647398668650006,
+      "dec": 28.715062891229994,
+      "V": 6.37,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081",
+        "https://academic.oup.com/pasj/article/74/2/477/6551147"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "V841 Cen",
+      "id": "V* V841 Cen",
+      "ra": 218.56685796429997,
+      "dec": -60.408050429259994,
+      "V": 8.57,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "VY Ari",
+      "id": "V* VY Ari",
+      "ra": 42.182202999456244,
+      "dec": 31.115164572571118,
+      "V": null,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
+      "name": "YZ CMi",
+      "id": "V* YZ CMi",
+      "ra": 116.16738460269337,
+      "dec": 3.5524653409927773,
+      "V": 11.225,
+      "refs": [
+        "https://doi.org/10.1093/pasj/psw081"
+      ],
+      "flare_type": "dMe"
+    },
+    {
+      "group": "other",
+      "name": "HD 161084",
+      "id": "HD 161084",
+      "ra": 266.20700129094,
+      "dec": -29.74653450497,
+      "V": null,
+      "refs": [
+        "https://ui.adsabs.harvard.edu/abs/2008PASJ...60S..49M/abstract"
+      ]
+    },
+    {
+      "group": "other",
+      "name": "WR 140",
+      "id": "HD 193793",
+      "ra": 305.11656579529,
+      "dec": 43.85452412229,
+      "V": 6.85,
+      "refs": [
+        "https://ui.adsabs.harvard.edu/abs/2015PASJ...67..121S/abstract"
+      ]
+    },
+    {
+      "group": "flare",
+      "name": "HD 347929",
+      "id": "HD 347929",
+      "ra": 271.85049070331,
+      "dec": 19.70636402943,
+      "V": 9.099,
+      "refs": [
+        "https://ui.adsabs.harvard.edu/abs/2014efxu.conf..164K/abstract",
+        "https://maxi.riken.jp/conf/15year/pdf/Jamie_Kennea.pdf"
+      ],
+      "flare_type": "RS CVn"
+    }
+  ]
+}
