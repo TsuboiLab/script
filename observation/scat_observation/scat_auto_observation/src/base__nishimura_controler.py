@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 
-_ROOT = Path(__file__).resolve().parents[2] / 'scat_auto_observation' / 'test_20260917'
+_ROOT = Path(__file__).resolve().parents[2] / 'scat_auto_observation_test' / 'test_20260917'
 
 
 def _load(name):

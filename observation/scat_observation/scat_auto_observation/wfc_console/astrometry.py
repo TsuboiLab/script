@@ -23,12 +23,18 @@ def correction_offsets(actual, target):
 
 
 def ansvr_bash():
-    return Path(os.environ.get('LOCALAPPDATA', '')) / 'SCAT' / 'astrometry-ansvr-0.22' / 'bin' / 'bash.exe'
+    local = Path(os.environ.get('LOCALAPPDATA', ''))
+    root = local / 'SCAT' / 'astrometry-ansvr-0.22'
+    portable = Path(__file__).resolve().parents[1] / '.scat-ansvr' / 'cygwin_ansvr' / 'bin' / 'bash.exe'
+    candidates = (portable, root / 'bin' / 'bash.exe',
+                  root / 'cygwin_ansvr' / 'bin' / 'bash.exe',
+                  local / 'cygwin_ansvr' / 'bin' / 'bash.exe')
+    return next((path for path in candidates if path.is_file()), root / 'bin' / 'bash.exe')
 
 
 def solver_prefix(solver):
     if solver == 'Windows (ansvr)':
-        return [str(ansvr_bash()), '-c', 'export PATH=/bin:/usr/lib/lapack:/usr/lib/astrometry/bin; exec solve-field "$@"', 'solve-field']
+        return [str(ansvr_bash()), '-c', 'export PATH=/bin:/usr/lib/lapack:/usr/lib/astrometry/bin; exec solve-field --backend-config /etc/astrometry/backend.cfg "$@"', 'solve-field']
     if solver == 'PATH':
         return ['solve-field']
     raise ValueError(f'未対応のソルバー環境：{solver}')
@@ -44,7 +50,7 @@ def solve_image(path, hint, solver):
                              '--radius', '5', path.name], cwd=path.parent, timeout=120,
                             capture_output=True, text=True, errors='replace')
     if result.returncode or not path.with_suffix('.solved').exists():
-        raise ValueError(f'プレートソルブ失敗: {result.stderr[-500:] or result.stdout[-500:]}')
+        raise ValueError(f'プレートソルブ失敗: {result.stdout[-1000:]}\n{result.stderr[-1000:]}')
     return WCS(fits.getheader(path.with_suffix('.wcs')))
 
 

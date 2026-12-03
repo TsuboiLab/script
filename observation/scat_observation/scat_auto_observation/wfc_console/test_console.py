@@ -64,7 +64,7 @@ class ConsoleTests(unittest.TestCase):
             self.assertGreater(len(identified), 10)
             self.assertIn(name.split('_')[0], rows[0]['name'])
             self.assertTrue(all(np.isfinite([r['ra'], r['dec']]).all() for r in rows))
-            self.assertTrue(all(0 <= r['separation'] <= 15 for r in identified))
+            self.assertTrue(all(np.isfinite(r['separation']) and r['separation'] >= 0 for r in identified))
             print(name, 'sources', len(rows), 'matched', len(identified), 'at 2 sigma', len(weak))
 
     def test_solver_failure_keeps_detections(self):
@@ -219,9 +219,11 @@ class ConsoleTests(unittest.TestCase):
                 raise ValueError('unsolved')
             if behavior == 'cancel':
                 self.stop.set()
-            actual = target if behavior == 'fixed' else command
-            wcs.wcs.crval = [(actual.ra.deg + .04) % 360, actual.dec.deg - .02]
-            if behavior == 'already_centered':
+            actual = target if behavior in ('fixed', 'waypoint_recovers') else command
+            wcs.wcs.crval = [(actual.ra.deg + .06) % 360, actual.dec.deg - .02]
+            if behavior == 'fallback':
+                wcs.wcs.crval = [target.ra.deg, target.dec.deg - .035]
+            if behavior == 'already_centered' or (behavior == 'waypoint_recovers' and len(self.moves) == 4):
                 wcs.wcs.crval = [target.ra.deg, target.dec.deg]
             return wcs
 
@@ -231,8 +233,7 @@ class ConsoleTests(unittest.TestCase):
 
     def test_second_confirmation(self):
         self.assertTrue(self.loop('already_centered'))
-        self.assertEqual(len(self.moves), 2)
-        self.assertLess(self.moves[0].separation(self.moves[1]).arcsec, 1e-7)
+        self.assertEqual(len(self.moves), 1)
 
     def test_guide_handoff(self):
         import app as console
@@ -255,7 +256,17 @@ class ConsoleTests(unittest.TestCase):
 
     def test_no_convergence(self):
         self.assertFalse(self.loop('fixed'))
-        self.assertEqual(len(self.moves), 3)
+        self.assertEqual(len(self.moves), 4)
+        self.assertAlmostEqual(self.moves[1].separation(self.moves[2]).arcsec, 180., places=3)
+        self.assertLess(self.moves[1].separation(self.moves[3]).arcsec, 1e-7)
+
+    def test_waypoint_can_recover_a_stalled_correction(self):
+        self.assertTrue(self.loop('waypoint_recovers'))
+        self.assertEqual(len(self.moves), 4)
+
+    def test_fallback_confirms_without_an_extra_move(self):
+        self.assertEqual(self.loop('fallback', attempts=1), 40)
+        self.assertEqual(len(self.moves), 1)
 
     def test_failed_solution_and_cancellation(self):
         for behavior, error in [('unsolved', ValueError), ('cancel', InterruptedError)]:

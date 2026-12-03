@@ -40,7 +40,7 @@ def guide_prerequisite(service):
     return ''
 
 
-def acquire_target(ra, dec, x, y, label, solver, *, wfc, folder, config, stop, record, publish):
+def acquire_target(ra, dec, x, y, label, solver, *, wfc, folder, config, stop, record, publish, status_update=None):
     target = coordinate(ra, dec)
     size = wfc.size
     if size is None:
@@ -67,14 +67,18 @@ def acquire_target(ra, dec, x, y, label, solver, *, wfc, folder, config, stop, r
             measurements.append(wcs.celestial.pixel_to_world(x,y).separation(target).arcsec)
             return wcs
         ok = run_loop(target, (x, y), session,
-                      lambda cmd: move_and_settle(cmd, sender, reader, stop), lambda path: wfc.capture_after_settle(path, stop),
+                      lambda cmd: move_and_settle(cmd, sender, reader, stop, report=record, status_update=status_update),
+                      lambda path: wfc.capture_after_settle(path, stop),
                       solve_and_display, stop, record)
-        if ok:
-            source = session / f'frame_{len(measurements)}.fits'
-            saved = archive_frame(source, folder, label)
-            record(f'完了画像保存　{saved}')
-        record('導入完了' if ok else '未収束（3回終了）')
-        return (len(measurements), measurements[-1]) if ok else None
+        if not ok:
+            return None
+        iteration = max(int(path.stem.split('_')[1]) for path in session.glob('frame_*.fits')
+                        if path.stem.split('_')[1].isdigit())
+        final = session / 'fallback_final.fits'
+        saved = archive_frame(final if final.exists() else session / f'frame_{iteration}.fits', folder, label)
+        record(f'完了画像保存　{saved}')
+        record(f'導入完了（X/Y各±{ok:g} px以内）')
+        return iteration, measurements[-1], ok
 
 
 def measure_file(path, target, center, backend):
@@ -104,9 +108,12 @@ class ObservationSession:
         self.completed = ''
         self.awaiting_guide = False
         self.latest_pointing = None
+        self.pointing_status = ''
 
     def begin_pointing(self, guide):
-        if guide and guide.snapshot()['state'] not in ('未接続', '準備完了', '追尾終了'):
+        if guide and guide.snapshot()['state'] not in (
+            '未接続', '準備完了', '追尾終了', '連続撮像中', '追尾中', '追尾開始中'
+        ):
             return False
         if not self.busy.acquire(False):
             return False
@@ -122,8 +129,9 @@ class ObservationSession:
     def finish_pointing(self, result):
         if not result or self.stop.is_set():
             return False
-        iteration, residual = result
-        self.completed = f'✓ 導入完了　{iteration}回目のWFC実測残差 {residual:.1f}″（許容30″）'
+        iteration, residual, *criteria = result
+        tolerance = criteria[0] if criteria else 30
+        self.completed = f'✓ 導入完了　WFC実測残差 {residual:.1f}″（X/Y各±{tolerance:g} px以内、導入{iteration}回）'
         self.awaiting_guide = True
         return True
 

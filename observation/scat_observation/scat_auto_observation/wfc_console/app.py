@@ -3,12 +3,19 @@ import numpy as np
 import json
 import argparse
 import asyncio
+import base64
+from io import BytesIO
 import sys
 import threading
+from datetime import datetime, timedelta
+from tempfile import NamedTemporaryFile
 from collections import deque
 from pathlib import Path
 
 from astropy.io import fits
+from astropy.coordinates import TETE
+from astropy.time import Time
+from astropy.utils import iers
 from nicegui import app, ui
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,10 +27,10 @@ if helpers.is_dir():
 
 from wfc_console.frames import preview
 from wfc_console.feature_help import pointing_help, tracking_help
-from wfc_console.sample_analysis import analyze_sample, sample_wcs, pointing_view, position_summary
+from wfc_console.sample_analysis import analyze_sample, sample_wcs, position_summary
 from wfc_console.pointing import coordinate
-from wfc_console.observation_workflows import ObservationSession, acquire_target, guide_prerequisite, measure_file
-from wfc_console.wfc_stream import WfcStream
+from wfc_console.observation_workflows import ObservationSession, acquire_target, guide_prerequisite
+from wfc_console.wfc_stream import JST, WfcStream
 from src.auto_guide import GuideService, load_config
 
 WFC_CAMERA_INDEX = 0
@@ -33,6 +40,7 @@ WFC_SOLVER = 'Windows (ansvr)'
 
 SAMPLES = ROOT / 'pictures' / '03_wide_field_images'
 wfc = WfcStream(SAMPLES)
+CENTER_FILE = Path(__file__).with_name('wfc_center.json')
 session = ObservationSession()
 live = False
 guide = None
@@ -42,7 +50,7 @@ journal_lock = threading.Lock()
 
 def record(line):
     with journal_lock:
-        journal.append(line)
+        journal.append(f"{datetime.now(JST):%Y-%m-%d %H:%M:%S} JST　{line}")
 
 
 def advance_handoff():
@@ -239,7 +247,7 @@ def home():
                 catalog = json.loads(Path(__file__).with_name('targets.json').read_text('utf8'))['targets']
                 input_mode = ui.toggle(['候補から選択','手入力'], value='候補から選択')
                 with ui.column().classes('w-full gap-2').bind_visibility_from(input_mode,'value',backward=lambda v:v=='候補から選択'):
-                    group = ui.select({'bright':'明るい星（V ≤ 3）','flare':'フレア星','other':'その他リスト'}, value='bright', label='候補リスト').props('dense').classes('w-full')
+                    group = ui.select({'bright':'明るい星（V ≤ 3）','flare':'フレア星','other':'その他リスト'}, value='flare', label='候補リスト').props('dense').classes('w-full')
                     pick = ui.select([], label='天体名', with_input=True).props('dense').classes('w-full')
                 with ui.element('div').classes('point-fields'):
                     ra = ui.number('赤経［度］', min=0, max=360)
@@ -254,7 +262,17 @@ def home():
                 elif pick.value is not None:
                     star = catalog[pick.value]
                     ra.value, dec.value = star['ra'], star['dec']
-                    target_note.set_text(f"{star['name']}　{star['id']}　ICRS J2000　東京での南中高度の目安 {90-abs(35.7-star['dec']):.1f}°")
+                    now = datetime.now(JST)
+                    instant = Time(now)
+                    # 分単位の目安では UT1 ≈ UTC としてオフラインで計算する。
+                    instant.delta_ut1_utc = 0.0
+                    with iers.conf.set_temp('auto_download', False):
+                        apparent = coordinate(star['ra'], star['dec']).transform_to(TETE(obstime=instant))
+                        lst = instant.sidereal_time('apparent', longitude='139.7d')
+                    hours = (apparent.ra.hour - lst.hour) % 24
+                    transit = now + timedelta(hours=hours / 1.00273790935)
+                    height = 90 - abs(35.7 - apparent.dec.deg)
+                    target_note.set_text(f"{star['name']}　{star['id']}　ICRS J2000　東京の次回南中 {transit:%m/%d %H:%M} JST・高度 約{height:.1f}°")
             def fill_targets():
                 options = {i:f"{r['name']}　V {r['V']}" for i,r in sorted(enumerate(catalog),key=lambda item:item[1]['name']) if r['group']==group.value and r['dec'] > -54.3}
                 initial = next((i for i in options if catalog[i]['name'] in ('Capella','UX Ari','WR 140')),next(iter(options)))
@@ -270,27 +288,67 @@ def home():
                     ui.label(f'ZWO ASI #{WFC_CAMERA_INDEX} · {WFC_EXPOSURE_SEC} 秒 · ゲイン {WFC_GAIN} · Windows ansvr').classes('text-sm')
                     ui.label('校正済み鏡筒中心（全画面・1×1・反転なし、左上が0）').classes('text-sm')
                     with ui.element('div').classes('point-fields'):
-                        x = ui.number('中心 X［px］', min=0)
-                        y = ui.number('中心 Y［px］', min=0)
-                sample_tools = ui.expansion('サンプルで確認', icon='image', value=False).classes('w-full')
-                with sample_tools:
-                    sample_choice = ui.select(files, value=choice.value, label='WFCサンプル画像').classes('w-full')
-                    sample_choice.bind_value(choice)
+                        center = {}
+                        if CENTER_FILE.exists():
+                            try:
+                                center = json.loads(CENTER_FILE.read_text(encoding='utf-8'))
+                            except (OSError, ValueError) as exc:
+                                record(f'鏡筒中心の読込失敗　{exc}')
+                        x = ui.number('中心 X［px］', min=0, value=center.get('x'))
+                        y = ui.number('中心 Y［px］', min=0, value=center.get('y'))
+                    center_note = ui.label('仮の中心：FITS画像中央。導入前に校正値を入力して更新してください。').classes('text-sm')
+                    center_note.set_visibility(center.get('provisional', False))
+
+                    def save_center():
+                        width, height = wfc.size or (5496, 3672)
+                        if x.value is None or y.value is None or not (0 <= x.value < width and 0 <= y.value < height):
+                            ui.notify('画像内の中心X/Yを入力してください', type='warning')
+                            return
+                        temporary = None
+                        try:
+                            with NamedTemporaryFile(mode='w', encoding='utf-8', dir=CENTER_FILE.parent, delete=False) as stream:
+                                temporary = Path(stream.name)
+                                json.dump({'x': x.value, 'y': y.value}, stream, indent=2)
+                            temporary.replace(CENTER_FILE)
+                        except OSError as exc:
+                            record(f'鏡筒中心の保存失敗　{exc}')
+                            ui.notify(str(exc), type='negative')
+                            return
+                        finally:
+                            if temporary is not None:
+                                temporary.unlink(missing_ok=True)
+                        record(f'鏡筒中心を更新　X={x.value:g}, Y={y.value:g} px')
+                        center_note.set_visibility(False)
+                        ui.notify('鏡筒中心を保存しました')
+
+                    ui.button('更新', on_click=save_center)
             with monitor:
                 ui.label('WFC 操作').classes('text-lg font-bold')
                 camera_status = ui.label('WFC 未接続').classes('text-sm')
+                activity = ui.label('導入待機中').classes('text-sm whitespace-pre-line').props('role=status')
+                with ui.row().classes('items-center'):
+                    crosshair = ui.switch('鏡筒中心の十字', value=True)
+                    popup = ui.dialog()
+                    ui.button(icon='open_in_full', on_click=popup.open).props('flat round aria-label="WFC画像を拡大"').tooltip('WFC画像を拡大')
+                with popup, ui.card().style('width: min(94vw, 132vh); max-width: none'):
+                    ui.button(icon='close', on_click=popup.close).props('flat round aria-label="閉じる"').classes('self-end')
+                    popup_image = ui.element('img').classes('block w-full bg-black object-contain').style('aspect-ratio: 5496 / 3672; max-height: 78vh').props('alt="WFC拡大画像"')
                 with ui.row().classes('items-center gap-2'):
                     camera_button = ui.button('WFCカメラ接続・連続撮像', icon='videocam').props('outline')
                     start = ui.button('自動導入を開始', icon='my_location')
                     abort = ui.button('以降の導入を中断', on_click=session.stop.set).props('outline color=negative')
                     disconnect_button = ui.button('WFC切断').props('flat')
+                # The compact .bg-black rule is for result panels, not the live feed.
+                live_image = ui.element('img').classes('block object-contain').style(
+                    'aspect-ratio: 1.4791; width: 100%; height: auto; background: black'
+                ).props('alt="WFCライブ画像"')
                 if not live:
                     ui.label('オフラインモード · 実機操作は --live 起動で有効になります。').classes('text-sm text-grey-8')
+            with setup:
                 ui.separator()
                 ui.label('導入結果').classes('text-lg font-bold')
                 evidence = ui.label(position_summary(None)).classes('whitespace-pre-line font-mono text-sm')
-                with ui.element('div').classes('w-full bg-black').style('aspect-ratio: 2 / 1; overflow: hidden'):
-                    visual = ui.image().classes('w-full h-full').props('fit=contain')
+                visual = ui.image().classes('w-full').props('fit=contain')
                 visual.set_visibility(False)
                 legend = ui.label('黄の四角：鏡筒中心　紫の十字：目標　水色：点源　緑：目標付近の単独候補').classes('text-sm')
                 legend.set_visibility(False)
@@ -310,7 +368,7 @@ def home():
                 evidence.set_text(caption)
             async def start_pointing():
                 if not live or not session.begin_pointing(guide):
-                    ui.notify('追尾・連続撮像・進行中の操作を終了してから開始してください')
+                    ui.notify('進行中の準備・校正・導入が完了してから開始してください')
                     return
                 visual.set_visibility(False)
                 legend.set_visibility(False)
@@ -324,16 +382,50 @@ def home():
                         raise ValueError('目標の赤経・赤緯を両方入力してください')
                     args = (float(ra.value), float(dec.value), float(x.value), float(y.value),
                             catalog[pick.value]['name'] if input_mode.value != '手入力' else f'RA{ra.value:.6f}_Dec{dec.value:+.6f}', WFC_SOLVER)
-                    record('導入開始')
+                    def report_pointing(message):
+                        if '　MoTへ中間座標' in message:
+                            session.pointing_status = message.split('　', 1)[0] + '　中間座標へ移動中'
+                        elif '　MoTへ' in message:
+                            session.pointing_status = message.split('　', 1)[0] + '　鏡筒を移動中'
+                        elif '　WFC撮像・ソルブ' in message:
+                            session.pointing_status = message
+                        elif '　2枚の平均残差' in message:
+                            session.pointing_status = message.split('　', 1)[0] + '　残差を確認中'
+                        elif message.startswith(('導入開始', '導入完了', '未収束', 'スリット追尾', '最終確認：')):
+                            session.pointing_status = message
+                        record(message)
+
+                    def update_pointing_status(message):
+                        session.pointing_status = message.split('｜', 1)[0]
+
+                    report_pointing('導入開始')
+                    if guide and guide.snapshot()['state'] in ('連続撮像中', '追尾中', '追尾開始中'):
+                        report_pointing('スリット追尾を休止・送信済みの補正完了を待機中')
+                        guide.pause_for_pointing()
+                        for _ in range(240):
+                            if session.stop.is_set():
+                                raise InterruptedError('導入を中断しました')
+                            if guide.guide_idle.is_set():
+                                break
+                            if guide.snapshot()['state'] in ('エラー', '停止中', '追尾終了', '未接続'):
+                                raise RuntimeError('スリット撮像が中断されました')
+                            await asyncio.sleep(.25)
+                        else:
+                            raise TimeoutError('スリット追尾の休止確認がタイムアウトしました')
+                        if guide.snapshot().get('error', '').startswith('送信結果不明'):
+                            raise RuntimeError('直前の追尾補正の完了を確認できませんでした')
                     result = await asyncio.to_thread(acquire_target, *args, wfc=wfc, folder=SAMPLES,
                                                      config=load_config(ROOT / '.config'), stop=session.stop,
-                                                     record=record, publish=session.publish_pointing)
+                                                     record=report_pointing, publish=session.publish_pointing,
+                                                     status_update=update_pointing_status)
                     if session.finish_pointing(result):
                         tabs.set_value(tracking)
                 except (TypeError, ValueError, OSError, RuntimeError) as exc:
-                    record(f'導入停止　{exc}')
+                    session.pointing_status = f'導入停止　{exc}'
+                    record(session.pointing_status)
                 except Exception as exc:
-                    record(f'導入失敗　{exc}')
+                    session.pointing_status = f'導入失敗　{exc}'
+                    record(session.pointing_status)
                 finally:
                     session.busy.release()
             start.on_click(start_pointing)
@@ -341,74 +433,33 @@ def home():
                 if live and not session.busy.locked():
                     try:
                         wfc.connect(None, WFC_CAMERA_INDEX, WFC_EXPOSURE_SEC, WFC_GAIN)
+                        record('WFC接続・連続撮像を要求')
                     except Exception as exc:
+                        record(f'WFC接続失敗　{exc}')
                         ui.notify(str(exc), type='negative')
             camera_button.on_click(connect_wfc)
             async def disconnect_wfc():
                 if live and not session.busy.locked():
                     await asyncio.to_thread(wfc.disconnect)
+                    record('WFC切断を要求')
             disconnect_button.on_click(disconnect_wfc)
-            async def measure_sample():
-                measure.disable()
-                demo.disable()
-                measure.props('loading')
-                evidence.set_text('サンプル解析中…')
-                visual.set_visibility(False)
-                legend.set_visibility(False)
-                stars_table.set_visibility(False)
-                try:
-                    if ra.value is None or dec.value is None:
-                        raise ValueError('目標の赤経・赤緯を両方入力してください')
-                    target = coordinate(float(ra.value), float(dec.value))
-                    center = x.value, y.value
-                    result = await asyncio.to_thread(measure_file, SAMPLES / choice.value, target, center, WFC_SOLVER)
-                    show_result(result)
-                    record(result[1])
-                except Exception as exc:
-                    evidence.set_text(f'サンプル解析失敗　{exc}')
-                    record(f'サンプル解析失敗　{exc}')
-                finally:
-                    measure.props(remove='loading')
-                    measure.enable()
-                    demo.enable()
-            with sample_tools:
-                measure = ui.button('選択中のサンプルで導入残差を測定（送信なし）', on_click=measure_sample)
-            if not files:
-                measure.disable()
-                demo.disable()
-            async def sample_demo():
-                demo.disable()
-                measure.disable()
-                try:
-                    path = SAMPLES / choice.value
-                    hdr = fits.getheader(path)
-                    wcs, stars, _ = sample_wcs(path, hdr)
-                    star = next((v for v in stars if v[2].startswith(hdr.get('OBJECT', '') + ' (HIP')), None)
-                    if star is None:
-                        raise ValueError('サンプルの目標星が登録されていません')
-                    center = ((hdr['NAXIS1']-1)/2, (hdr['NAXIS2']-1)/2)
-                    frame_image, caption, rows = await asyncio.to_thread(pointing_view, path, coordinate(*star[:2]), center, wcs)
-                    show_result((frame_image, 'サンプル・画像中央を仮の鏡筒中心として表示　' + caption, rows))
-                except Exception as exc:
-                    visual.set_visibility(False)
-                    legend.set_visibility(False)
-                    stars_table.set_visibility(False)
-                    evidence.set_text(str(exc))
-                finally:
-                    demo.enable()
-                    measure.enable()
-            with sample_tools:
-                demo = ui.button('保存校正でサンプル天体を画像で確認（送信なし）', on_click=sample_demo)
-            if not files:
-                demo.disable()
+            last_camera_state = None
+            last_image = None
+
             def update_log():
                 nonlocal seen
+                nonlocal last_camera_state
+                if wfc.status != last_camera_state:
+                    last_camera_state = wfc.status
+                    if live:
+                        record(f'WFC　{last_camera_state}')
                 abort.set_visibility(live and session.busy.locked())
                 running = wfc.thread is not None and wfc.thread.is_alive()
                 camera_button.set_enabled(live and not running and not session.busy.locked())
                 disconnect_button.set_enabled(live and running and not session.busy.locked())
                 start.set_enabled(live and wfc.size is not None and not session.busy.locked())
                 camera_status.set_text(f'ZWO ASI WFC　{wfc.status}　{wfc.frames}枚')
+                activity.set_text(session.pointing_status or '導入待機中')
                 result = session.latest_pointing
                 if result is not seen:
                     seen = result
@@ -423,6 +474,48 @@ def home():
                     progress.set_text(journal[-1] if journal else '')
                     history.set_text('\n'.join(journal))
             ui.timer(.5, update_log)
+
+            def read_live_image(center):
+                with fits.open(wfc.latest, memmap=False) as hdus:
+                    image = preview(hdus[0].data, center=center)
+                    height, width = hdus[0].data.shape
+                buffer = BytesIO()
+                image.save(buffer, format='JPEG', quality=90)
+                return 'data:image/jpeg;base64,' + base64.b64encode(buffer.getvalue()).decode('ascii'), width, height
+
+            async def update_live_image():
+                nonlocal last_image
+                center = (x.value, y.value) if crosshair.value and None not in (x.value, y.value) else None
+                key = (wfc.started, wfc.frames, center, popup.value)
+                if not wfc.frames or key == last_image:
+                    return
+                try:
+                    image, width, height = await asyncio.to_thread(read_live_image, center)
+                except OSError:
+                    return  # Windowsでファイル切替と重なった場合は次回更新で再読込。
+                # Decode before changing the visible image, keeping its layout and pixels in place.
+                try:
+                    updated = await ui.run_javascript(f'''
+                        const next = new Image();
+                        next.src = {json.dumps(image)};
+                        await next.decode();
+                        for (const id of {json.dumps([live_image.id, popup_image.id] if popup.value else [live_image.id])}) {{
+                            const element = getElement(id);
+                            const target = element?.$el ?? element;
+                            if (target) {{
+                                if (id === {popup_image.id}) target.style.aspectRatio = '{width} / {height}';
+                                target.src = next.src;
+                            }}
+                        }}
+                        return true;
+                    ''', timeout=5)
+                except TimeoutError:
+                    return
+                if updated:
+                    last_image = key
+
+            if live:
+                ui.timer(.25, update_live_image)
         with ui.tab_panel(tracking).classes('observing'):
             tracking_help()
             handoff = ui.label().classes('text-base font-bold text-teal-9').props('role=status')
@@ -437,7 +530,7 @@ def home():
             with ui.element('div').classes('track-layout'):
                 with ui.column().classes('point-pane gap-3'):
                     ui.label('撮像画像').classes('text-xl font-bold')
-                    frame = ui.image().classes('w-full bg-black').style('aspect-ratio: 3 / 2').props('fit=contain')
+                    frame = ui.element('img').classes('block w-full object-contain').style('aspect-ratio: 3 / 2; background: black').props('alt="スリットライブ画像"')
                     ui.label('黄：固定スリット　赤：追尾星　緑：校正点').classes('text-sm')
                     metrics = ui.label('ピクセルずれ・RA/Dec補正量　撮像待ち').classes('font-mono')
                     with ui.expansion('画像輝度ヒストグラム', icon='bar_chart').classes('w-full'):
@@ -528,7 +621,7 @@ def home():
                     guide_button('stop_tracking','追尾停止').props('color=negative')
                 reports['start'] = reports['stop_tracking'] = ui.label().props('role=status')
             last = None
-            def refresh():
+            async def refresh():
                 nonlocal last
                 success.set_text(session.completed)
                 success.set_visibility(bool(session.completed))
@@ -585,12 +678,32 @@ def home():
                 progress_text = s.get('calibration_progress','基準撮像')
                 calibration.set_text(f"追尾校正 {progress_text}　{s.get('imaging_state','')}" if phase=='校正中' else
                                      ('追尾校正 完了' if s.get('calibration_ready') else ''))
-                key = (s['frame'], str(s.get('slit')), str(s.get('target')))
+                key = (s['frame'], str(s.get('slit')), str(s.get('target')), str(s.get('calibration_points')))
                 if s['image'] is not None and key != last:
                     marks = [(*s[k], c) for k, c in [('slit', 'yellow'), ('target', 'red')] if s.get(k) is not None]
                     marks.extend((x,y,'lime') for x,y in s.get('calibration_points', []))
-                    frame.set_source(preview(s['image'], marks))
-                    counts, edges = np.histogram(s['image'], bins=48)
+                    def render_slit():
+                        buffer = BytesIO()
+                        preview(s['image'], marks).save(buffer, format='JPEG', quality=90)
+                        source = 'data:image/jpeg;base64,' + base64.b64encode(buffer.getvalue()).decode('ascii')
+                        return source, np.histogram(s['image'], bins=48)
+
+                    source, (counts, edges) = await asyncio.to_thread(render_slit)
+                    height, width = s['image'].shape
+                    try:
+                        await ui.run_javascript(f'''
+                            const element = getElement({frame.id});
+                            const target = element?.$el ?? element;
+                            const next = new Image();
+                            next.src = {json.dumps(source)};
+                            await next.decode();
+                            if (target) {{
+                                target.style.aspectRatio = '{width} / {height}';
+                                target.src = next.src;
+                            }}
+                        ''', timeout=5)
+                    except TimeoutError:
+                        return
                     histogram.options['xAxis']['data'] = np.round(edges[:-1], 1).tolist()
                     histogram.options['series'][0]['data'] = counts.tolist()
                     histogram.update()
@@ -613,6 +726,21 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8080)
     args = parser.parse_args()
     live = args.live
+    if live and sys.platform == 'win32':
+        import ctypes
+        import subprocess
+
+        shell = ctypes.windll.shell32
+        if not shell.IsUserAnAdmin():
+            elevate = shell.ShellExecuteW
+            elevate.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p,
+                                ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_int]
+            elevate.restype = ctypes.c_void_p
+            arguments = subprocess.list2cmdline([str(Path(__file__).resolve()), *sys.argv[1:]])
+            result = elevate(None, 'runas', sys.executable, arguments, str(ROOT), 0)
+            if not result or result <= 32:
+                sys.exit(f'WFCコンソールの管理者起動に失敗しました（ShellExecute={result}）')
+            sys.exit(0)
     if live:
         app.timer(.5, advance_handoff)
     app.on_shutdown(shutdown)

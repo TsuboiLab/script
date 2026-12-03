@@ -1,5 +1,7 @@
 from contextlib import contextmanager
 import time
+import os
+from pathlib import Path
 from datetime import datetime, timezone
 
 import numpy as np
@@ -10,7 +12,8 @@ from astropy.io import fits
 def open_camera(sdk, index, exposure, gain, stop):
     import zwoasi as asi
     try:
-        asi.init(sdk or None)
+        installed = Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'ASIStudio' / 'ASICamera2.dll'
+        asi.init(sdk or os.environ.get('ZWO_ASI_LIB') or (str(installed) if installed.is_file() else None))
     except (OSError, asi.ZWO_Error) as exc:
         raise RuntimeError(f"ZWO SDKを読み込めません。実機PCで64ビット版ASICamera2.dllをSDKの検索パスに配置してください（{exc}）") from exc
     camera = asi.Camera(index)

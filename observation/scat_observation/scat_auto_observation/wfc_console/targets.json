@@ -1444,6 +1444,18 @@
     },
     {
       "group": "flare",
+      "name": "Sigma Gem",
+      "id": "* sig Gem",
+      "ra": 115.82803204470959,
+      "dec": 28.8835088440125,
+      "V": 4.29,
+      "refs": [
+        "https://doi.org/10.1086/500929"
+      ],
+      "flare_type": "RS CVn"
+    },
+    {
+      "group": "flare",
       "name": "EQ Peg",
       "id": "BD+19  5116",
       "ra": 352.96741241175175,

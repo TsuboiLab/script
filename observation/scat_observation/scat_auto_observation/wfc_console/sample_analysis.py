@@ -81,14 +81,23 @@ def assign_coordinates(rows, wcs, catalog):
     if not catalog:
         return
     stars = SkyCoord([s[0] for s in catalog], [s[1] for s in catalog], unit='deg')
-    src, ref, sep2d, _ = search_around_sky(sky, stars, MATCH_RADIUS)
+    catalog_x, catalog_y = wcs.celestial.world_to_pixel(stars)
+    pairs = [(i, int(j)) for i, row in enumerate(rows) if row['fwhm']
+             for j in np.flatnonzero(np.hypot(catalog_x - row['x'], catalog_y - row['y']) <= row['fwhm'])]
+    if not pairs:
+        return
+    src, ref = np.asarray(pairs).T
     n_src = np.bincount(src, minlength=len(rows))
     n_ref = np.bincount(ref, minlength=len(stars))
-    for i, j, distance in zip(src, ref, sep2d.arcsec):
+    candidates = [[] for _ in rows]
+    for i, j in pairs:
         if n_src[i] == n_ref[j] == 1:
-            rows[i].update(name=catalog[j][2], separation=round(float(distance), 2))
+            rows[i].update(name=catalog[j][2], separation=round(float(sky[i].separation(stars[j]).arcsec), 2))
         else:
-            rows[i]['name'] = '候補重複'
+            candidates[i].append(catalog[j][2])
+    for row, names in zip(rows, candidates):
+        if names:
+            row['name'] = '候補重複：' + ' / '.join(dict.fromkeys(names))
 
 
 def sample_wcs(path, header):
@@ -133,6 +142,15 @@ def source_rows(image, header, objects):
     if saturation is None and np.issubdtype(image.dtype, np.integer):
         saturation = np.iinfo(image.dtype).max
     rows = sorted((measure(image, obj, saturation) for obj in objects), key=lambda r: -r['flux'] if r['flux'] is not None else np.inf)
+    # 明るい検出から順に、その中心の3 FWHM以内にある暗い重複を除く。
+    if rows:
+        xy = np.array([(row['x'], row['y']) for row in rows])
+        excluded = np.zeros(len(rows), dtype=bool)
+        for i, row in enumerate(rows):
+            if not excluded[i] and row['fwhm']:
+                dx, dy = (xy[i+1:] - xy[i]).T
+                excluded[i+1:] |= np.hypot(dx, dy) <= 3 * row['fwhm']
+        rows = [row for row, skip in zip(rows, excluded) if not skip]
     for i, row in enumerate(rows, 1):
         row['id'] = i
     return rows
@@ -153,14 +171,16 @@ def pointing_view(path, target, center, wcs):
     rows = source_rows(image, header, objects)
     _, catalog, _ = sample_wcs(path, header)
     assign_coordinates(rows, wcs, catalog)
-    xs, ys = 4*objects['x']+1.5, 4*objects['y']+1.5
+    xs = np.array([row['x'] for row in rows])
+    ys = np.array([row['y'] for row in rows])
     marks = [(x, y, 'cyan') for x, y in zip(xs, ys)]
     tx, ty = wcs.celestial.world_to_pixel(target)
     status = '目標は視野外'
     if 0 <= tx < width and 0 <= ty < height:
         sky = wcs.celestial.pixel_to_world(xs, ys)
         distances = sky.separation(target).arcsec
-        hits = np.flatnonzero(distances <= MATCH_RADIUS.to_value(u.arcsec))
+        radii = np.array([row['fwhm'] or 0 for row in rows])
+        hits = np.flatnonzero((radii > 0) & (np.hypot(xs-tx, ys-ty) <= radii))
         status = '目標付近に点源なし'
         if len(hits) == 1:
             k = hits[0]

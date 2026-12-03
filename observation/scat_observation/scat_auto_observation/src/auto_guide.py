@@ -24,6 +24,7 @@ class GuideService:
         self.commands = queue.Queue()
         self.stop_event = threading.Event()
         self.tracking_event = threading.Event()
+        self.guide_idle = threading.Event()
         self.cooling_off_event = threading.Event()
         self.slit_request = threading.Event()
         self.source_request = threading.Event()
@@ -353,6 +354,11 @@ class GuideService:
         if self.snapshot()['state'] == '追尾中':
             self.publish(state='連続撮像中')
 
+    def pause_for_pointing(self):
+        """Request a worker acknowledgement after any in-flight guide has finished."""
+        self.guide_idle.clear()
+        self.stop_tracking()
+
     def start(self):
         with self.lock:
             if 'tracking_matrix_deg_per_pix' not in self.c:
@@ -532,6 +538,7 @@ class GuideService:
                                 self.publish(state='連続撮像中', imaging_state='待機中')
                                 continue
                             if not self.tracking_event.is_set():
+                                self.guide_idle.set()
                                 correction.previous = None
                                 target = None
                                 self.publish(state='連続撮像中', imaging_state='待機中')

@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 from src.base__point_detector import point_sources
 
 
-def preview(image, marks=()):
+def preview(image, marks=(), *, center=None):
     height, width = image.shape
     stride = max(1, (width + 999) // 1000)
     data = np.asarray(image[::stride, ::stride], dtype=float)
@@ -12,6 +12,11 @@ def preview(image, marks=()):
     gray = np.clip((data - low) * 255 / max(1., high - low), 0, 255).astype('uint8')
     frame = Image.fromarray(gray).convert('RGB')
     pen = ImageDraw.Draw(frame)
+    if center is not None and 0 <= center[0] < width and 0 <= center[1] < height:
+        x, y = (value / stride for value in center)
+        for line in ((x-18, y, x+18, y), (x, y-18, x, y+18)):
+            pen.line(line, fill='black', width=5)
+            pen.line(line, fill='yellow', width=2)
     for x, y, color in marks:
         x, y = x / stride, y / stride
         pen.ellipse((x-6, y-6, x+6, y+6), outline=color, width=2)
